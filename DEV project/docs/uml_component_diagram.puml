@@ -1,0 +1,72 @@
+@startuml FlipSmart Component Diagram
+
+!define RECTANGLE class
+
+package "FlipSmart Application" {
+  component [Streamlit UI] as UI {
+    component [Main Page] as MainPage
+    component [Overview] as Overview
+    component [Objectives] as Objectives
+    component [Workflow] as Workflow
+    component [Dashboard] as Dashboard
+    component [Showcase] as Showcase
+    component [Scenario] as Scenario
+  }
+
+  component [Business Logic] as BusinessLogic {
+    component [Data Sources Service] as DataService
+    component [Prediction Service] as PredictionService
+  }
+
+  component [Data Models] as Models {
+    [Property Model]
+    [PredictionResult Model]
+  }
+}
+
+cloud "External Services" {
+  component [Zillow API\n(via RapidAPI)] as ZillowAPI
+  component [Environment Variables] as EnvVars
+}
+
+database "ML Models" {
+  component [RandomForest Regressor] as MLModel
+  component [Heuristic Fallback] as Heuristic
+}
+
+' Relationships
+UI --> BusinessLogic : uses
+MainPage --> DataService
+MainPage --> PredictionService
+Overview --> BusinessLogic
+Objectives --> BusinessLogic
+Workflow --> BusinessLogic
+Dashboard --> BusinessLogic
+Showcase --> BusinessLogic
+Scenario --> BusinessLogic
+
+BusinessLogic --> Models : creates/uses
+DataService --> ZillowAPI : API calls
+DataService --> EnvVars : reads config
+PredictionService --> MLModel : trains/uses
+PredictionService --> Heuristic : fallback
+
+note right of UI
+  Multi-page Streamlit application
+  providing interactive real estate
+  investment intelligence
+end note
+
+note right of BusinessLogic
+  Core services for data fetching
+  and ML-based predictions
+end note
+
+note right of MLModel
+  Trained on property features:
+  beds, baths, area, location
+end note
+
+@enduml
+
+

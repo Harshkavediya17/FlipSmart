@@ -1,0 +1,63 @@
+@startuml FlipSmart Sequence Diagram
+
+actor User
+participant "Streamlit UI" as UI
+participant "Data Sources Service" as DataService
+participant "Prediction Service" as PredictionService
+participant "Zillow API\n(via RapidAPI)" as ZillowAPI
+database "ML Model" as MLModel
+
+== Property Search Flow ==
+
+User -> UI: Select city/state
+UI -> DataService: search_listings(city, state, max_results)
+DataService -> ZillowAPI: GET /search_by_location
+ZillowAPI --> DataService: JSON response (properties)
+DataService -> DataService: Parse & normalize data
+DataService --> UI: List[Property]
+UI -> PredictionService: estimate_fair_prices(listings)
+PredictionService -> PredictionService: _extract_features(listings)
+alt Sufficient data (>=30 properties)
+  PredictionService -> MLModel: train RandomForestRegressor
+  MLModel --> PredictionService: trained model
+  PredictionService -> MLModel: predict fair prices
+  MLModel --> PredictionService: fair_prices
+else Insufficient data
+  PredictionService -> PredictionService: Use heuristic (median price/sqft)
+end
+PredictionService --> UI: List[float] fair_prices
+UI -> UI: Calculate renovation_cost, suggested_bid
+UI -> PredictionService: compute_roi(predicted_resale, bid, reno)
+UI -> PredictionService: classify_verdict(roi_pct)
+PredictionService --> UI: verdict string
+UI --> User: Display listings with recommendations
+
+== ZPID Lookup Flow ==
+
+User -> UI: Enter ZPID
+UI -> DataService: fetch_by_zpid(zpid)
+DataService -> ZillowAPI: GET /byzpid?zpid=xxx
+ZillowAPI --> DataService: Property JSON
+DataService -> DataService: Create Property object
+DataService --> UI: Property
+UI -> PredictionService: estimate_fair_prices([property])
+PredictionService --> UI: fair_price
+UI -> PredictionService: recommend_bid(fair_price, reno_cost, 15%)
+UI -> PredictionService: compute_roi(...)
+UI -> PredictionService: classify_verdict(roi)
+UI --> User: Display property analysis
+
+== Quick Calculator Flow ==
+
+User -> UI: Enter manual values
+UI -> PredictionService: compute_roi(predicted_resale, bid_price, renovation_cost)
+PredictionService --> UI: roi_pct
+UI -> PredictionService: classify_verdict(roi_pct)
+PredictionService --> UI: verdict
+UI -> PredictionService: recommend_bid(fair_price, renovation_cost, 15.0)
+PredictionService --> UI: suggested_bid
+UI --> User: Display ROI and verdict
+
+@enduml
+
+

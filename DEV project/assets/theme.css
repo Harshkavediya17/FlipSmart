@@ -1,0 +1,164 @@
+:root {
+  --glass-surface: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --text: #f5f7ff;
+  --accent: #9ce6ff;
+  --accent-2: #fadbff;
+  --electric: #53b3ff;
+  --shadow: rgba(5, 11, 31, 0.65);
+}
+
+html, body {
+  background-color: #020611;
+  color: var(--text);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(147, 197, 253, 0.25), transparent 55%),
+              radial-gradient(circle at 80% 0%, rgba(248, 113, 255, 0.2), transparent 45%),
+              radial-gradient(circle at 60% 80%, rgba(59, 130, 246, 0.18), transparent 40%);
+  filter: blur(40px);
+  z-index: -2;
+}
+
+body::after {
+  background: radial-gradient(circle at 40% 30%, rgba(255, 255, 255, 0.08), transparent 45%);
+  filter: blur(80px);
+  opacity: 0.7;
+  z-index: -3;
+}
+
+.block-container {
+  padding-top: 1.3rem;
+}
+
+.glass-hero {
+  padding: 2rem 2.5rem;
+  margin-bottom: 1.2rem;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(18, 24, 41, 0.65));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--text);
+  box-shadow: 0 30px 90px rgba(8, 15, 40, 0.45);
+  backdrop-filter: blur(25px);
+}
+
+.hero-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.35rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-bottom: 0.4rem;
+}
+
+.glass-hero h1 {
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  margin: 0.2rem 0 0.6rem;
+  text-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.hero-body {
+  font-size: 1.05rem;
+  max-width: 780px;
+  opacity: 0.92;
+  margin-bottom: 1rem;
+}
+
+.hero-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  margin-right: 0.5rem;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #051024;
+}
+
+[data-testid="stSidebar"] {
+  background: rgba(2, 6, 17, 0.65);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stButton > button {
+  width: 100%;
+  border-radius: 14px;
+  padding: 0.65rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.35), rgba(156, 230, 255, 0.35));
+  color: #020611;
+  font-weight: 600;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  box-shadow: 0 18px 35px rgba(15, 22, 45, 0.35);
+}
+
+.stButton > button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 30px 45px rgba(15, 30, 60, 0.45);
+}
+
+.stTextInput > div > div > input,
+.stTextArea textarea,
+.stSelectbox > div > div,
+.stNumberInput input {
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(3, 6, 24, 0.45) !important;
+  color: var(--text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.stMetric {
+  padding: 1.2rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 25px 40px rgba(4, 9, 24, 0.55);
+  transition: transform 200ms ease;
+}
+
+.stMetric:hover {
+  transform: translateY(-4px);
+}
+
+.stDataFrame,
+[data-testid="stTable"] {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(2, 8, 24, 0.85);
+  box-shadow: 0 30px 65px rgba(0, 0, 0, 0.45);
+}
+
+table {
+  color: var(--text);
+}
+
+hr {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.stMarkdown,
+.stPlotlyChart {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 45px rgba(1, 5, 15, 0.55);
+}
+
+.hero-pills span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbec, #ffb347);
+  box-shadow: 0 0 10px rgba(255, 198, 90, 0.8);
+}

@@ -1,0 +1,103 @@
+@startuml FlipSmart Class Diagram
+
+' Data Classes
+@startjson
+{
+  "Property": {
+    "id": "str",
+    "address": "str",
+    "city": "str",
+    "state": "str",
+    "zipcode": "str",
+    "lat": "float",
+    "lon": "float",
+    "price": "float",
+    "beds": "int",
+    "baths": "float",
+    "area_sqft": "int",
+    "year_built": "Optional[int]"
+  }
+}
+@endjson
+
+class Property {
+  +id: str
+  +address: str
+  +city: str
+  +state: str
+  +zipcode: str
+  +lat: float
+  +lon: float
+  +price: float
+  +beds: int
+  +baths: float
+  +area_sqft: int
+  +year_built: Optional[int]
+}
+
+class PredictionResult {
+  +fair_price: float
+  +predicted_resale: float
+  +renovation_cost: float
+  +roi_pct: float
+  +verdict: str
+  +suggested_bid: float
+}
+
+' Service Modules
+package "services" {
+  class DataSources {
+    -ZILLOW_API_KEY: str
+    -RAPIDAPI_KEY: str
+    -RAPIDAPI_HOST: str
+    -LAST_SEARCH_DEBUG: Dict
+    +search_listings(city, state, max_results): List[Property]
+    +fetch_by_zpid(zpid): Optional[Property]
+    +fetch_by_zpids(zpids): List[Property]
+    +get_last_search_debug(): Dict
+    -_search_listings_zillow_via_rapidapi(city, state, max_results): List[Property]
+  }
+
+  class Prediction {
+    +compute_roi(predicted_resale, bid_price, renovation_cost): float
+    +recommend_bid(fair_price, renovation_cost, target_roi): float
+    +classify_verdict(roi_pct): str
+    +estimate_fair_prices(listings): List[float]
+    -_extract_features(listings): Tuple[np.ndarray, np.ndarray]
+  }
+}
+
+' Main Application
+class StreamlitApp {
+  +main()
+  +render_sidebar()
+  +render_listings()
+  +render_calculator()
+  +render_zpid_lookup()
+}
+
+' External APIs
+cloud "Zillow API\n(via RapidAPI)" as ZillowAPI
+
+' Relationships
+DataSources --> Property : creates
+Prediction --> Property : uses
+Prediction --> PredictionResult : creates
+StreamlitApp --> DataSources : uses
+StreamlitApp --> Prediction : uses
+DataSources --> ZillowAPI : fetches from
+
+note right of Property
+  Dataclass representing
+  a real estate property
+end note
+
+note right of Prediction
+  ML-based price estimation
+  using RandomForestRegressor
+  with heuristic fallback
+end note
+
+@enduml
+
+
